@@ -1,0 +1,229 @@
+
+<!-- saved from url=(0063)file:///C:/Users/MCerroni/Downloads/careforward_pick_chart.html -->
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: var(--font-sans); }
+.pick-outer { padding: 1rem 0; }
+.pick-title { font-size: 15px; font-weight: 500; color: var(--color-text-primary); margin-bottom: 4px; }
+.pick-sub { font-size: 13px; color: var(--color-text-secondary); margin-bottom: 1rem; }
+.pick-wrap { display: grid; grid-template-columns: 28px 1fr; grid-template-rows: 1fr 28px; gap: 0; width: 100%; }
+.y-axis-label { grid-row: 1; grid-column: 1; display: flex; align-items: center; justify-content: center; }
+.y-axis-label span { font-size: 11px; color: var(--color-text-secondary); writing-mode: vertical-rl; transform: rotate(180deg); letter-spacing: 0.04em; text-transform: uppercase; }
+.grid-area { grid-row: 1; grid-column: 2; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; border: 0.5px solid var(--color-border-secondary); border-radius: var(--border-radius-md); overflow: hidden; min-height: 480px; }
+.x-spacer { grid-row: 2; grid-column: 1; }
+.x-axis { grid-row: 2; grid-column: 2; display: flex; align-items: center; justify-content: center; }
+.x-axis span { font-size: 11px; color: var(--color-text-secondary); letter-spacing: 0.04em; text-transform: uppercase; }
+.quadrant { padding: 10px; position: relative; min-height: 220px; transition: background 0.15s; }
+.quadrant.drag-over { outline: 2px dashed var(--color-border-secondary); outline-offset: -4px; }
+.q-label { font-size: 11px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 8px; }
+.q-cards { display: flex; flex-direction: column; gap: 6px; min-height: 40px; }
+.q-implement { background: #EAF3DE; border-right: 0.5px solid var(--color-border-secondary); border-bottom: 0.5px solid var(--color-border-secondary); }
+.q-implement .q-label { color: #3B6D11; }
+.q-challenge { background: #FAECE7; border-bottom: 0.5px solid var(--color-border-secondary); }
+.q-challenge .q-label { color: #993C1D; }
+.q-kill { background: #FCEBEB; border-right: 0.5px solid var(--color-border-secondary); }
+.q-kill .q-label { color: #A32D2D; }
+.q-consider { background: #FAEEDA; }
+.q-consider .q-label { color: #854F0B; }
+@media (prefers-color-scheme: dark) {
+  .q-implement { background: #173404; }
+  .q-implement .q-label { color: #C0DD97; }
+  .q-challenge { background: #4A1B0C; }
+  .q-challenge .q-label { color: #F5C4B3; }
+  .q-kill { background: #501313; }
+  .q-kill .q-label { color: #F7C1C1; }
+  .q-consider { background: #412402; }
+  .q-consider .q-label { color: #FAC775; }
+}
+.card { background: var(--color-background-primary); border: 0.5px solid var(--color-border-secondary); border-radius: var(--border-radius-md); padding: 7px 9px; cursor: grab; user-select: none; font-size: 12px; line-height: 1.4; transition: box-shadow 0.1s, opacity 0.1s; }
+.card:active { cursor: grabbing; opacity: 0.7; }
+.card.dragging { opacity: 0.4; }
+.card-title { font-weight: 500; color: var(--color-text-primary); font-size: 12px; }
+.card-opt { font-size: 11px; color: var(--color-text-secondary); margin-top: 1px; }
+.card-badge { display: inline-block; font-size: 10px; padding: 1px 6px; border-radius: 10px; margin-top: 3px; font-weight: 500; }
+.badge-1 { background: #E6F1FB; color: #0C447C; }
+.badge-2 { background: #EEEDFE; color: #3C3489; }
+.badge-3 { background: #FAEEDA; color: #633806; }
+@media (prefers-color-scheme: dark) {
+  .badge-1 { background: #042C53; color: #B5D4F4; }
+  .badge-2 { background: #26215C; color: #CECBF6; }
+  .badge-3 { background: #412402; color: #FAC775; }
+}
+.axis-arrow { display: flex; align-items: center; gap: 4px; }
+.arrow-line { flex: 1; height: 1px; background: var(--color-border-secondary); }
+.arrow-tip { width: 0; height: 0; border-left: 5px solid var(--color-border-secondary); border-top: 3px solid transparent; border-bottom: 3px solid transparent; }
+.reset-btn { margin-top: 10px; font-size: 12px; color: var(--color-text-secondary); background: none; border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-md); padding: 4px 12px; cursor: pointer; }
+.reset-btn:hover { background: var(--color-background-secondary); }
+.instructions { font-size: 12px; color: var(--color-text-secondary); margin-bottom: 10px; }
+</style>
+
+</head><body><div class="pick-outer">
+  <p class="pick-title">CareForward Neurology — PICK chart</p>
+  <p class="instructions">Drag initiatives between quadrants to prioritize. Changes save automatically.</p>
+
+  <div class="pick-wrap">
+    <div class="y-axis-label"><span>Payoff / Impact</span></div>
+    <div class="grid-area">
+      <div class="quadrant q-implement" id="q-implement" ondragover="allowDrop(event)" ondrop="drop(event)" ondragenter="enter(event)" ondragleave="leave(event)">
+        <div class="q-label">Implement</div>
+        <div class="q-cards" id="cards-implement"><div class="card" draggable="true" data-id="a1"><div class="card-title">Self-service check-in kiosks</div>
+    <div class="card-opt">Check-In</div>
+    <span class="card-badge badge-1">Option 1</span></div><div class="card" draggable="true" data-id="a2"><div class="card-title">Concierge PSS + kiosks</div>
+    <div class="card-opt">Check-In</div>
+    <span class="card-badge badge-2">Option 2</span></div><div class="card" draggable="true" data-id="b1"><div class="card-title">AI triage to verify appt need</div>
+    <div class="card-opt">Verify Appt.</div>
+    <span class="card-badge badge-2">Option 2</span></div><div class="card" draggable="true" data-id="d1"><div class="card-title">MyChart self-checkout</div>
+    <div class="card-opt">Check-Out</div>
+    <span class="card-badge badge-1">Option 1</span></div><div class="card" draggable="true" data-id="e1"><div class="card-title">Embedded PSS care guide</div>
+    <div class="card-opt">Patient Care Guide</div>
+    <span class="card-badge badge-3">Option 3</span></div></div>
+      </div>
+      <div class="quadrant q-challenge" id="q-challenge" ondragover="allowDrop(event)" ondrop="drop(event)" ondragenter="enter(event)" ondragleave="leave(event)">
+        <div class="q-label">Challenge</div>
+        <div class="q-cards" id="cards-challenge"><div class="card" draggable="true" data-id="a3"><div class="card-title">Full kiosk + concierge team</div>
+    <div class="card-opt">Check-In</div>
+    <span class="card-badge badge-3">Option 3</span></div><div class="card" draggable="true" data-id="c2"><div class="card-title">Separate escort &amp; cleaning roles</div>
+    <div class="card-opt">Escort/Clean</div>
+    <span class="card-badge badge-2">Option 2</span></div><div class="card" draggable="true" data-id="f2"><div class="card-title">RN visit redesign + telehealth</div>
+    <div class="card-opt">Patient Education</div>
+    <span class="card-badge badge-2">Option 2</span></div></div>
+      </div>
+      <div class="quadrant q-kill" id="q-kill" ondragover="allowDrop(event)" ondrop="drop(event)" ondragenter="enter(event)" ondragleave="leave(event)">
+        <div class="q-label">Kill</div>
+        <div class="q-cards" id="cards-kill"><div class="card" draggable="true" data-id="g1"><div class="card-title">AI-assisted chart prep</div>
+    <div class="card-opt">Chart Prep</div>
+    <span class="card-badge badge-2">Option 2</span></div><div class="card" draggable="true" data-id="h1"><div class="card-title">Pod-embedded PSS</div>
+    <div class="card-opt">Embedded PSS</div>
+    <span class="card-badge badge-3">Option 3</span></div><div class="card" draggable="true" data-id="h2"><div class="card-title">PSS in pools (no embedding)</div>
+    <div class="card-opt">Embedded PSS</div>
+    <span class="card-badge badge-1">Option 1</span></div></div>
+      </div>
+      <div class="quadrant q-consider" id="q-consider" ondragover="allowDrop(event)" ondrop="drop(event)" ondragenter="enter(event)" ondragleave="leave(event)">
+        <div class="q-label">Consider</div>
+        <div class="q-cards" id="cards-consider"><div class="card" draggable="true" data-id="b2"><div class="card-title">Pre-visit phone screening</div>
+    <div class="card-opt">Verify Appt.</div>
+    <span class="card-badge badge-1">Option 1</span></div><div class="card" draggable="true" data-id="c1"><div class="card-title">PSR escorts patients to pod</div>
+    <div class="card-opt">Escort/Clean</div>
+    <span class="card-badge badge-1">Option 1</span></div><div class="card" draggable="true" data-id="d2"><div class="card-title">PSR-led check-out redesign</div>
+    <div class="card-opt">Check-Out</div>
+    <span class="card-badge badge-2">Option 2</span></div><div class="card" draggable="true" data-id="f1"><div class="card-title">Virtual patient education visits</div>
+    <div class="card-opt">Patient Education</div>
+    <span class="card-badge badge-1">Option 1</span></div></div>
+      </div>
+    </div>
+    <div class="x-spacer"></div>
+    <div class="x-axis">
+      <div class="axis-arrow" style="width:100%">
+        <span style="font-size:11px;color:var(--color-text-secondary);text-transform:uppercase;letter-spacing:.04em">Ease of Implementation</span>
+        <div class="arrow-line"></div>
+        <div class="arrow-tip"></div>
+      </div>
+    </div>
+  </div>
+
+  <button class="reset-btn" onclick="reset()">Reset to defaults</button>
+</div>
+
+<script>
+const INITIATIVES = [
+  { id:'a1', title:'Self-service check-in kiosks', area:'Check-In', opt:1, q:'implement' },
+  { id:'a2', title:'Concierge PSS + kiosks', area:'Check-In', opt:2, q:'implement' },
+  { id:'a3', title:'Full kiosk + concierge team', area:'Check-In', opt:3, q:'challenge' },
+  { id:'b1', title:'AI triage to verify appt need', area:'Verify Appt.', opt:2, q:'implement' },
+  { id:'b2', title:'Pre-visit phone screening', area:'Verify Appt.', opt:1, q:'consider' },
+  { id:'c1', title:'PSR escorts patients to pod', area:'Escort/Clean', opt:1, q:'consider' },
+  { id:'c2', title:'Separate escort & cleaning roles', area:'Escort/Clean', opt:2, q:'challenge' },
+  { id:'d1', title:'MyChart self-checkout', area:'Check-Out', opt:1, q:'implement' },
+  { id:'d2', title:'PSR-led check-out redesign', area:'Check-Out', opt:2, q:'consider' },
+  { id:'e1', title:'Embedded PSS care guide', area:'Patient Care Guide', opt:3, q:'implement' },
+  { id:'f1', title:'Virtual patient education visits', area:'Patient Education', opt:1, q:'consider' },
+  { id:'f2', title:'RN visit redesign + telehealth', area:'Patient Education', opt:2, q:'challenge' },
+  { id:'g1', title:'AI-assisted chart prep', area:'Chart Prep', opt:2, q:'implement' },
+  { id:'h1', title:'Pod-embedded PSS', area:'Embedded PSS', opt:3, q:'implement' },
+  { id:'h2', title:'PSS in pools (no embedding)', area:'Embedded PSS', opt:1, q:'kill' },
+];
+
+const STORAGE_KEY = 'careforward_pick_v1';
+
+function getState() {
+  try { const s = localStorage.getItem(STORAGE_KEY); return s ? JSON.parse(s) : null; } catch(e) { return null; }
+}
+function saveState(items) {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(items)); } catch(e) {}
+}
+
+function badgeClass(opt) {
+  return opt === 1 ? 'badge-1' : opt === 2 ? 'badge-2' : 'badge-3';
+}
+function optLabel(opt) {
+  return opt === 1 ? 'Option 1' : opt === 2 ? 'Option 2' : 'Option 3';
+}
+
+function renderCard(item) {
+  const el = document.createElement('div');
+  el.className = 'card';
+  el.draggable = true;
+  el.dataset.id = item.id;
+  el.innerHTML = `<div class="card-title">${item.title}</div>
+    <div class="card-opt">${item.area}</div>
+    <span class="card-badge ${badgeClass(item.opt)}">${optLabel(item.opt)}</span>`;
+  el.addEventListener('dragstart', dragStart);
+  el.addEventListener('dragend', dragEnd);
+  return el;
+}
+
+let draggedId = null;
+
+function dragStart(e) {
+  draggedId = e.currentTarget.dataset.id;
+  e.currentTarget.classList.add('dragging');
+  e.dataTransfer.effectAllowed = 'move';
+}
+function dragEnd(e) {
+  e.currentTarget.classList.remove('dragging');
+}
+function allowDrop(e) { e.preventDefault(); e.dataTransfer.dropEffect = 'move'; }
+function enter(e) { e.currentTarget.classList.add('drag-over'); }
+function leave(e) { e.currentTarget.classList.remove('drag-over'); }
+
+function drop(e) {
+  e.preventDefault();
+  e.currentTarget.classList.remove('drag-over');
+  if (!draggedId) return;
+  const quadrant = e.currentTarget.id.replace('q-','');
+  const state = getCurrentState();
+  const item = state.find(i => i.id === draggedId);
+  if (item) {
+    item.q = quadrant;
+    saveState(state);
+    render(state);
+  }
+  draggedId = null;
+}
+
+function getCurrentState() {
+  const saved = getState();
+  if (!saved) return INITIATIVES.map(i => ({...i}));
+  const savedMap = {};
+  saved.forEach(i => savedMap[i.id] = i.q);
+  return INITIATIVES.map(i => ({ ...i, q: savedMap[i.id] || i.q }));
+}
+
+function render(items) {
+  ['implement','challenge','kill','consider'].forEach(q => {
+    document.getElementById('cards-' + q).innerHTML = '';
+  });
+  items.forEach(item => {
+    const container = document.getElementById('cards-' + item.q);
+    if (container) container.appendChild(renderCard(item));
+  });
+}
+
+function reset() {
+  try { localStorage.removeItem(STORAGE_KEY); } catch(e) {}
+  render(INITIATIVES.map(i => ({...i})));
+}
+
+render(getCurrentState());
+</script>
+</body></html>
